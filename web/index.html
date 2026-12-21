@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniCPM-1B Train Studio · 3Blue1Brown / Manim 权重几何显微镜</title>
+  <link rel="stylesheet" href="/static/styles.css?v=manim2" />
+  <script src="/static/vendor/echarts.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <!-- Signature 3Blue1Brown geometric blue/brown iris emblem -->
+      <svg class="iris-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" stroke="#58C4DD" stroke-width="2.2" />
+        <path d="M32 3 A29 29 0 1 1 3 32 L32 32 Z" fill="#236B8E" fill-opacity="0.88" />
+        <path d="M3 32 A29 29 0 0 1 32 3 L32 32 Z" fill="#8C5A3C" fill-opacity="0.92" />
+        <circle cx="32" cy="32" r="19" stroke="#58C4DD" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.8" />
+        <circle cx="32" cy="32" r="11" fill="#000000" stroke="#F4D345" stroke-width="1.6" />
+        <circle cx="36" cy="28" r="2.2" fill="#ECE6E2" />
+      </svg>
+      <div>
+        <h1>MiniCPM-1B <span class="eq-accent">Weight Geometry</span> Studio</h1>
+        <p class="subtitle">OrangePi-AIfly-1B (AIFLY助手) · Hi3403 Dual-Core NPU · Manim Mathematical Blackboard</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="badge-runs" class="pill pill-blue">Runs: --</span>
+      <span id="badge-xrays" class="pill pill-purple">X-Rays: --</span>
+      <button id="btn-refresh" class="btn">↻ 刷新</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="xray">Ⅰ. 核心层权重几何 (24×7 Manim X-Ray)</button>
+    <button class="tab" data-tab="runs">Ⅱ. 实时训练流 (M5 Max &amp; ModelScope)</button>
+    <button class="tab" data-tab="milestones">Ⅲ. 门禁与知识注入演进</button>
+    <button class="tab" data-tab="integrate">Ⅳ. 云端回传接入</button>
+    <button class="tab" data-tab="video">Ⅴ. 🎬 Manim 自动出片 (3B1B MP4)</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: WEIGHT X-RAY -->
+    <section id="tab-xray" class="tab-panel active">
+      <div class="toolbar card">
+        <div class="toolbar-row">
+          <div class="field">
+            <label for="xray-select">Checkpoint Snapshot / Stage Plugin</label>
+            <select id="xray-select"></select>
+          </div>
+          <div id="xray-stage-badge" class="stage-chip">STAGE: --</div>
+          <button id="btn-spotlight" class="btn spotlight-btn active" title="Manim 聚光灯：仅高亮 Top-5 焦点层，其余降暗">🔦 聚光灯: Top-5 聚焦</button>
+        </div>
+        <div id="xray-metric-pills" class="metric-pills"></div>
+        <!-- Manim ValueTracker Evolution Timeline Slider -->
+        <div class="timeline-bar">
+          <button id="btn-timeline-play" class="btn">▶ 演化播放</button>
+          <div class="timeline-slider-wrap">
+            <input id="timeline-slider" class="timeline-slider" type="range" min="0" max="0" step="1" value="0" />
+            <div id="timeline-ticks" class="timeline-ticks"></div>
+          </div>
+          <span id="timeline-status" class="hint" style="font-family:var(--font-mono);">ValueTracker · 拖拽对比演进</span>
+        </div>
+      </div>
+
+      <!-- 3Blue1Brown-style Interactive Transformer Depth Flow Strip -->
+      <div class="card nn-strip-card">
+        <div class="nn-strip-head">
+          <div class="nn-strip-title">Transformer 信息流深度视角：<span>Embed → L₀ … L₂₃ → LM Head</span></div>
+          <span id="nn-strip-caption" class="hint">节点颜色映射当前指标均值 · 点击任意层 Lₖ 聚焦剖析</span>
+        </div>
+        <div class="nn-strip-wrap">
+          <svg id="nn-flow-svg" viewBox="0 0 1160 76" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+      </div>
+
+      <div id="xray-kpis" class="kpi-grid"></div>
+
+      <div class="xray-layout">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 id="heatmap-title">24 × 7 核心层权重矩阵热力图</h2>
+              <p class="hint">点击任意单元格 (Layer, Proj) 在右侧展开奇异值谱 σₖ、分布直方图与量化预警</p>
+            </div>
+            <span id="heatmap-legend-note" class="hint" style="font-family: var(--font-mono);"></span>
+          </div>
+          <div id="chart-heatmap" class="chart-tall"></div>
+        </div>
+
+        <div class="card inspector">
+          <div class="card-head">
+            <div>
+              <h2 id="insp-title">单层权重显微镜</h2>
+              <p id="insp-subtitle" class="hint">点击左侧矩阵单元格或上方层节点查看几何细节</p>
+            </div>
+          </div>
+          <div id="insp-alerts" class="alert-list"></div>
+          <div id="insp-metrics" class="mini-grid"></div>
+          <div class="subchart-title">3B1B INT8 Lattice Ruler · 离群点如何拉稀 [−127, +127] 整数刻度尺</div>
+          <div class="ruler-box">
+            <svg id="int8-ruler-svg" viewBox="0 0 460 122" preserveAspectRatio="xMidYMid meet"></svg>
+            <div id="int8-ruler-caption" class="ruler-caption"></div>
+          </div>
+          <div class="subchart-title">Singular Value Spectrum · log σₖ (k = 1 … 32)</div>
+          <div id="chart-sv" class="chart-small"></div>
+          <div class="subchart-title">Weight Density Distribution · W ∈ [−5σ, +5σ]</div>
+          <div id="chart-hist" class="chart-small"></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <h2>深度剖面曲线：<span class="math-expr">Attention</span> vs <span class="math-expr" style="color:var(--manim-gold);">MLP</span> (L₀ → L₂₃)</h2>
+          </div>
+          <div id="chart-depth" class="chart-med"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>边界投影 (<span class="math-expr">embed_tokens</span> / <span class="math-expr">lm_head</span>) 与 风险焦点</h2>
+          </div>
+          <div id="special-cards" class="special-grid"></div>
+          <div class="subchart-title" style="margin-top:12px;">Anomaly &amp; Quantization Risk Watchlist</div>
+          <div id="xray-risk-table" class="table-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIVE TRAINING RUNS -->
+    <section id="tab-runs" class="tab-panel">
+      <div id="run-cards" class="run-grid"></div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <h2 id="run-loss-title">Loss / KL 收敛轨迹</h2>
+            <select id="run-select" class="compact-select"></select>
+          </div>
+          <div id="chart-run-loss" class="chart-med"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>吞吐 <span class="math-expr">(tok/s)</span> · 显存占用 <span class="math-expr">(GB)</span></h2>
+          </div>
+          <div id="chart-run-sys" class="chart-med"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>终端日志快捷入库</h2>
+            <p class="hint">粘贴 ModelScope 或 M5 Max 任意 cpt / sft 日志行即可实时刷新收敛曲线</p>
+          </div>
+        </div>
+        <div class="ingest-form">
+          <div class="ingest-controls">
+            <input id="ingest-run-id" value="ms_v21" placeholder="run_id (如 ms_v21)" />
+            <input id="ingest-name" value="ModelScope 24G v2.1" placeholder="显示名称" />
+            <input id="ingest-host" value="modelscope-dsw" placeholder="主机" />
+            <input id="ingest-device" value="CUDA 24GB" placeholder="设备" />
+            <button id="btn-ingest" class="btn btn-accent">解析并入库</button>
+          </div>
+          <textarea id="ingest-text" rows="4" placeholder="粘贴日志行，例如：sft E1 step  120/639 | new_ce=1.0236 an_ce=0.7244 kl=0.4365 | lr=4.77e-05 | 1,395 tok/s (21.5s) | vram_peak=8.60G | elapsed=68.2m"></textarea>
+          <div id="ingest-msg" class="hint"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MILESTONES & CLOZE -->
+    <section id="tab-milestones" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <h2>Gate A (97-Case) 跨版本演进</h2>
+          </div>
+          <div id="chart-gate-a" class="chart-med"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Stage-1 CPT · 30-Probe Zero-Shot Cloze 注入验证</h2>
+          </div>
+          <div id="chart-cloze" class="chart-med"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>历史里程碑实测明细表 (<span class="math-expr">measured</span>)</h2>
+        </div>
+        <div id="milestone-table" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SWANLAB & INTEGRATION -->
+    <section id="tab-integrate" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <h2>1. ModelScope 云端训练回传接入（SwanLab Cloud + 本地 Studio）</h2>
+            <button id="btn-export-swanlab" class="btn">↗ 导出当前 X 光到 SwanLab</button>
+          </div>
+          <pre class="code-block">from studio.swanlab_bridge import MiniCPMTelemetry
+
+tel = MiniCPMTelemetry(
+    run_id="ms_v21_sft",
+    name="AIFLY-v2.1-SFT-CUDA",
+    stage="sft",                      # cpt | sft | qat | eagle
+    host="modelscope-dsw",
+    device="CUDA 24GB",
+    total_steps=639,
+    swanlab_project="OrangePi-AIfly-1B-v21",
+    swanlab_mode="cloud",             # ModelScope内网直通; 本地可用 "local"
+    studio_url="http://&lt;studio-host&gt;:8765",
+)
+tel.log(step=opt_step, epoch=ep_i, metrics={
+    "new_ce": new_ce, "an_ce": an_ce, "kl": kl, "lr": lr, "tok_s": tps
+})
+tel.finish()</pre>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>2. 四阶段权重 X 光探针 CLI &amp; SwanLab 看板</h2>
+          </div>
+          <pre id="cli-snippet" class="code-block"># Stage-1 CPT X 光（纯 CPU，不碰 MPS/CUDA）
+python probes/cpt_probe.py --cur-ckpt &lt;v2_cpt&gt; --ref-ckpt &lt;base&gt; --out cpt_xray.json
+
+# Stage-2 KL-LoRA SFT X 光（支持合并 BF16 或未合并 lora.pt）
+python probes/sft_lora_probe.py --ref-ckpt &lt;v2_cpt&gt; --cur-ckpt &lt;v2_sft&gt; --out sft_xray.json
+
+# Stage-3A Hi3403 Native-S8 QAT X 光（含 qat_parity_report.json）
+python probes/qat_quant_probe.py --bf16-ckpt &lt;v2_sft&gt; --qat-pt &lt;qat.pt&gt; --parity-report &lt;parity.json&gt; --out qat_xray.json
+
+# Stage-3B EAGLE-1L V3 投机解码 X 光
+python probes/eagle_probe.py --eval-report &lt;eagle_eval.json&gt; --out eagle_xray.json
+
+# SwanLab 本地看板（已运行在 5092 端口）
+swanlab watch -h 0.0.0.0 -p 5092 ./data/swanlog</pre>
+        </div>
+      </div>
+    </section>
+    <!-- TAB 5: MANIM 3B1B VIDEO GENERATOR -->
+    <section id="tab-video" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>ManimCE · 3Blue1Brown 风格里程碑复盘短视频（100% 读取 SQLite 真数据）</h2>
+            <p class="hint">自动将 24×7 CPT 权重波、L23.down_proj 离群刻度尺压扁过程与 Hi3403 Native-S8 门禁渲染为 MP4</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btn-render-720" class="btn btn-accent">⚡ 渲染 720p30 复盘视频</button>
+            <button id="btn-render-1080" class="btn">🎬 渲染 1080p60 高清版</button>
+          </div>
+        </div>
+        <div id="video-render-status" class="hint" style="font-family:var(--font-mono);margin-bottom:10px;">状态: 检查中...</div>
+        <div id="video-player-wrap" style="text-align:center;background:#000;border:1px solid var(--border);border-radius:6px;padding:10px;">
+          <video id="recap-video" controls playsinline style="width:100%;max-width:1040px;border-radius:4px;display:none;"></video>
+          <div id="video-empty" class="hint" style="padding:36px;">暂无已渲染视频，点击右上角按钮即可生成。</div>
+        </div>
+        <div id="video-list" class="metric-pills" style="margin-top:12px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js?v=manim5"></script>
+</body>
+</html>
