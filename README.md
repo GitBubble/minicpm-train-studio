@@ -5,13 +5,13 @@
 <h1 align="center">MiniCPM-1B Weight Geometry Studio</h1>
 
 <p align="center">
-  <b>面向端侧 1B 大模型训练与 INT8 量化的实时权重几何 X 光观测台。</b>
+  <b>面向端侧 1B 大模型训练与 INT8 量化的逐层权重分布与量化敏感度诊断平台。</b>
   <br>
   纯 CPU 扫描全部 168 层线性矩阵，直接看清哪一颗离群点压碎硬件 INT8 精度，并一键渲染 1080p60 物理演示影片。
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/X--Ray-168_Matrices_(24x7)-3b82f6?style=flat-square" alt="layers">
+  <img src="https://img.shields.io/badge/Diagnostics-168_Matrices_(24x7)-3b82f6?style=flat-square" alt="layers">
   <img src="https://img.shields.io/badge/Compute-Pure_CPU_(Zero_VRAM)-10b981?style=flat-square" alt="cpu">
   <img src="https://img.shields.io/badge/QAT--S8-98.44%25_Top--1-f59e0b?style=flat-square" alt="qat">
   <img src="https://img.shields.io/badge/Video-1080p60_ManimCE-8b5cf6?style=flat-square" alt="video">
@@ -23,7 +23,7 @@
 ---
 
 <p align="center">
-  <img src="assets/hero_xray.png" alt="MiniCPM-1B Weight Geometry Studio 168-Layer X-Ray" width="96%">
+  <img src="assets/hero_weight_diagnostics.png" alt="MiniCPM-1B Weight Geometry Studio 168-Layer Weight &amp; Quantization Diagnostics" width="96%">
 </p>
 
 <br>
@@ -78,7 +78,7 @@ Checkpoint (.safetensors) ──→ probes/ (纯 CPU 168 矩阵扫描 + SVD/INT8
                                       │
                   ┌───────────────────┴───────────────────┐
                   ▼                                       ▼
-    studio/ + web/ (FastAPI + ECharts X-Ray)    video/ (ManimCE 1080p60 物理影片)
+    studio/ + web/ (FastAPI + ECharts 逐层诊断看板)    video/ (ManimCE 1080p60 物理影片)
 ```
 
 ## 核心模块与关联仓
