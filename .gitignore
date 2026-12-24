@@ -3,6 +3,26 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
-data/
-!data/.gitkeep
+
+# Studio runtime outputs
+data/studio.db
+data/studio.db-*
+data/swanlog/
+data/videos/
 web/studio_sync_bundle.tar.gz
+
+# Training & eval runtime outputs / large binaries
+work_aifly_v2/
+data_v2/
+eval/_syntax_tmp/
+*.tar.gz
+*.safetensors
+*.pt
+*.bin
+*.om
+*.ko
+*.so
+*.pdf
+
+# User-extracted local board manual index (not redistributed)
+data/aifly_user_manual_sections.json
