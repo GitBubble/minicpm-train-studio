@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 Chapter 5 (9 Beats, ~33s): Stage-3B Zero-ATC Binary OM Patching + EAGLE-1L V3 Speculative Decoding.
 Explains how Zero-ATC locates 168 Cube descriptors + 0xc13e000 LM-Head directly inside

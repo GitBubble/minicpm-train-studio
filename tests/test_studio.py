@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """End-to-end verification tests for MiniCPM-1B Train Studio."""
 from __future__ import annotations
 

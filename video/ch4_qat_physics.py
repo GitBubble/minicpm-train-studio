@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 Chapter 4 (12 Beats, ~42s): Stage-3A Hi3403 Native-S8 Quantization Physics.
 Shows per-output-channel symmetric INT8 formula, 24x7 W8 SQNR heatmap, camera dive into

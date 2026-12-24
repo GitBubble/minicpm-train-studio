@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 Chapter 1 (10 Beats, ~32s): Inside MiniCPM5-1B — From 7 Linear Matrices to 24 Layers.
 Explains Attention(Q, K, V, O), SwiGLU MLP (gate ⊙ up -> down), why 24x7 = 168 matrices

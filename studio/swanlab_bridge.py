@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 Dual-Writer Telemetry Bridge: SwanLab + MiniCPM Train Studio.
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /* MiniCPM-1B Train Studio — 3Blue1Brown / Manim Interactive Renderer */
 const MANIM = {
   blue: "#58C4DD",

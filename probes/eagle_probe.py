@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 Stage-3B EAGLE-1L V3 Speculative Decoding X-Ray Probe.
 

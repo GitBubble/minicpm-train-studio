@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """SQLite persistence layer for MiniCPM Train Studio."""
 from __future__ import annotations
 

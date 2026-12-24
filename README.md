@@ -100,5 +100,5 @@ Checkpoint (.safetensors) ──→ probes/ (纯 CPU 168 矩阵扫描 + SVD/INT8
 </p>
 
 <p align="center">
-  <sub>MIT License · 面向 Hi3403 端侧 1B 模型训练与量化的开源权重观测台</sub>
+  <sub><a href="LICENSE">MIT License</a> · <a href="THIRD_PARTY_LICENSES.md">Third-Party (Apache ECharts, Apache-2.0)</a> · 面向 Hi3403 端侧 1B 模型训练与量化的开源权重观测台</sub>
 </p>

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 Shared 3Blue1Brown / ManimCE primitives, safe typography, NumberPlane backdrop,
 subtitle narrator bar, and StudioDB loader for the 6-Chapter 60-Beat Feature Film.

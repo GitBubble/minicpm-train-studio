@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 Chapter 6 (9 Beats, ~30s): Orange Pi Ai Fly (Hi3403V100) Dual-Core Silicon Finale.
 Visualizes Linux 6.6 DLite compat bridge (ot_npu_66_compat + libaifly_dlite_mmz_compat),

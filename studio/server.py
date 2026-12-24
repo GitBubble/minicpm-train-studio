@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 FastAPI backend for MiniCPM-1B Train Studio.
 Serves interactive ECharts Web cockpit + REST APIs + SwanLab export bridge.

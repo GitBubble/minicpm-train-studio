@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 Chapter 2 (10 Beats, ~38s): Stage-1 Full-Param CPT — Knowledge Injection Geometry.
 Shows v2.1 corpus composition (33.56M chars), 24x7 ΔW/W matrix wave, Attention vs MLP

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 Stage-3A Hardware-Exact V3.1 KL-QAT & Hi3403 Native-S8 Quantization X-Ray Probe.
 

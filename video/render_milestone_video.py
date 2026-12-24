@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 3Blue1Brown / ManimCE Cinematic Deep-Dive Generator for MiniCPM-1B Train Studio.
 

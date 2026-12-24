@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 Chapter 3 (10 Beats, ~36s): Stage-2 KL-Anchored LoRA SFT & Ep2.6 Forensic Autopsy.
 Visualizes low-rank LoRA matrix geometry W' = W0 + (α/r) B A (44.83M / 1125M = 4%),

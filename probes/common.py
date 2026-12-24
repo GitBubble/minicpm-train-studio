@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 Pure-CPU (NumPy + SciPy + mmap safetensors) matrix, spectral, and quantization
 diagnostics for MiniCPM-1B / Llama-family transformers.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 Deterministic parser for MiniCPM-1B v2.x CPT, KL-SFT, QAT, and EAGLE logs
 (both ModelScope 24 GB CUDA and M5 Max MPS log formats).

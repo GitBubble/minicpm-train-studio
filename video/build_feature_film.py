@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 Parallel 6-Chapter 3Blue1Brown Feature Film Builder for MiniCPM-1B Train Studio.
 

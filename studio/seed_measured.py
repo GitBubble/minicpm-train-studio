@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Seed verified measured historical milestones into StudioDB (zero synthetic data)."""
 from __future__ import annotations
 
