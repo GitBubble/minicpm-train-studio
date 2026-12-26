@@ -424,7 +424,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     try:
         if args.prompt:
-            agent.run_user_turn(args.prompt)
+            agent.run_turn(args.prompt)
         elif args.script:
             steps = json.loads(Path(args.script).read_text(encoding="utf-8"))
             for step in steps:

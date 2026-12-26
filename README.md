@@ -92,7 +92,8 @@ minicpm-train-studio
 ---
 
 <p align="center">
-  <a href="https://github.com/GitBubble/minicpm-train-studio/releases">GitHub Releases（二进制下载）</a> ·
+  <a href="https://gitcode.com/ArthurBetter/minicpm-train-studio/releases">GitCode Releases</a> ·
+  <a href="https://github.com/GitBubble/minicpm-train-studio/releases">GitHub Releases</a> ·
   <a href="https://gitcode.com/ArthurBetter/hi3403-developer-journey-2026">Hi3403 Skills</a> ·
   <a href="https://gitcode.com/ArthurBetter/aifly-desktop-vo">aifly-desktop-vo</a> ·
   <a href="https://gitcode.com/ArthurBetter/intact-zero-hi3403">intact-zero-hi3403</a>

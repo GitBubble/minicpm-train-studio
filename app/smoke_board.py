@@ -86,7 +86,7 @@ def main() -> int:
     print(
         f"[SMOKE] Loaded in {load_s:.2f}s | MMZ={mmz_loaded/1024:.2f} MiB "
         f"(net +{(mmz_loaded-mmz_before)/1024:.2f} MiB) | VmRSS={read_vmrss_mb():.1f} MB | "
-        f"fast_spec={eng.fast_spec is not None}",
+        f"fast_spec={getattr(eng, '_c_lib', None) is not None}",
         flush=True,
     )
 
@@ -98,16 +98,16 @@ def main() -> int:
             "s1",
             "你好，请用一句话介绍自己以及所在开发板芯片。",
             max_new_tokens=64,
-            spec_override=spec_ovr,
+            spec_mode_override=spec_ovr,
             skip_special_tokens=False,
         )
         print(
             f"[1/3 Chat ] tok={m1.get('generated_tokens')} ttft={m1.get('ttft_ms', 0):.1f}ms "
-            f"dec={m1.get('decode_tok_s', 0):.2f} tok/s E={m1.get('mean_tok_per_step', 1):.2f}",
+            f"dec={m1.get('decode_tok_s', 0):.2f} tok/s E={m1.get('mean_tokens_per_step', 1):.2f}",
             flush=True,
         )
         print(f"            {r1.strip()}", flush=True)
-        eng.destroy_session("s1")
+        eng.close_session("s1")
 
         # Case 2: Agent tool calling (skip_special_tokens=False preserves XML tags)
         agent_sys = build_agent_system_prompt()
@@ -116,18 +116,18 @@ def main() -> int:
             "s2",
             "请帮我查看开发板当前CPU温度和MMZ内存占用情况。",
             max_new_tokens=args.max_tokens,
-            spec_override=spec_ovr,
+            spec_mode_override=spec_ovr,
             skip_special_tokens=False,
         )
         calls = parse_tool_calls(r2)
         print(
             f"[2/3 Agent] tok={m2.get('generated_tokens')} ttft={m2.get('ttft_ms', 0):.1f}ms "
-            f"dec={m2.get('decode_tok_s', 0):.2f} tok/s E={m2.get('mean_tok_per_step', 1):.2f} "
+            f"dec={m2.get('decode_tok_s', 0):.2f} tok/s E={m2.get('mean_tokens_per_step', 1):.2f} "
             f"tools={[c['name'] for c in calls]}",
             flush=True,
         )
         print(f"            {r2.strip()[:160]}", flush=True)
-        eng.destroy_session("s2")
+        eng.close_session("s2")
 
         # Case 3: Hi3403 C code generation
         eng.create_session("s3", system_prompt=SYSTEM_PERSONA_ZH)
@@ -135,16 +135,16 @@ def main() -> int:
             "s3",
             "请写一段简短的 C 代码，使用 svp_acl_init 和 svp_acl_rt_set_device(0) 初始化海思 Hi3403 NPU 设备。",
             max_new_tokens=args.max_tokens,
-            spec_override=spec_ovr,
+            spec_mode_override=spec_ovr,
             skip_special_tokens=False,
         )
         print(
             f"[3/3 Code ] tok={m3.get('generated_tokens')} ttft={m3.get('ttft_ms', 0):.1f}ms "
-            f"dec={m3.get('decode_tok_s', 0):.2f} tok/s E={m3.get('mean_tok_per_step', 1):.2f}",
+            f"dec={m3.get('decode_tok_s', 0):.2f} tok/s E={m3.get('mean_tokens_per_step', 1):.2f}",
             flush=True,
         )
         print(f"            {r3.strip()[:160]}", flush=True)
-        eng.destroy_session("s3")
+        eng.close_session("s3")
 
         assert len(r1.strip()) > 4, "Empty chat reply"
         assert len(calls) >= 1, f"Expected tool call in Agent mode, got: {r2!r}"

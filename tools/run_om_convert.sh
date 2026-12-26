@@ -53,14 +53,14 @@ if [[ -n "${MINICPM_CONVERTER_URL:-}" ]]; then
     URLS+=("${MINICPM_CONVERTER_URL}")
 fi
 URLS+=(
-    "https://github.com/${GITHUB_REPO}/releases/download/${VERSION}/${TARBALL}"
     "https://gitcode.com/${GITCODE_REPO}/releases/download/${VERSION}/${TARBALL}"
+    "https://github.com/${GITHUB_REPO}/releases/download/${VERSION}/${TARBALL}"
 )
 
 DOWNLOADED=0
 for url in "${URLS[@]}"; do
     echo "[minicpm-om-convert] Downloading ${TARBALL} from ${url} ..." >&2
-    if curl -fsSL --retry 3 --connect-timeout 15 -o "${TMP_DIR}/${TARBALL}" "${url}"; then
+    if curl -fsSL --retry 2 --connect-timeout 10 --speed-time 15 --speed-limit 20480 -o "${TMP_DIR}/${TARBALL}" "${url}"; then
         DOWNLOADED=1
         break
     fi
