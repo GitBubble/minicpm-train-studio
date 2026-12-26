@@ -171,3 +171,40 @@ def test_fastapi_server_and_swanlab_export(tmp_path: Path) -> None:
     tel.log(step=1, metrics={"new_ce": 0.5, "kl": 0.02})
     tel.finish()
     assert (tmp_path / "tel.jsonl").is_file()
+
+
+def test_stage3_spec_and_onboard_agent_tools() -> None:
+    import sys
+
+    repo_root = Path(__file__).resolve().parent.parent
+    hw_spec = json.loads((repo_root / "qat" / "decode_hw_spec_full.json").read_text(encoding="utf-8"))
+    assert len(hw_spec["layers"]) == 24
+
+    for p in (str(repo_root / "app"), str(repo_root / "runtime")):
+        if p not in sys.path:
+            sys.path.insert(0, p)
+
+    from aifly_tools import AIFLY_TOOLS, AiflyToolExecutor, BoardManualIndex, parse_tool_calls
+
+    assert len(AIFLY_TOOLS) == 15
+
+    # Verify factual 40-pin fallback works without optional local PDF extraction
+    idx = BoardManualIndex(json_path=str(repo_root / "data" / "aifly_pinout_40pin.json"))
+    res = idx.lookup("Pin 27 和 Pin 28 可以接 MIPI 摄像头吗？", pins_arg="27,28")
+    assert res["ok"] is True
+    assert len(res["pins"]) == 2
+    assert any("MIPI" in n for n in res.get("warnings", res.get("notes", [])))
+
+    # Verify XML tool call parsing + non-destructive safety guardrail
+    xml_reply = (
+        '<function name="board_docs">\n'
+        '<param name="query">Pin 19</param>\n'
+        '<param name="pins">19</param>\n'
+        '</function>'
+    )
+    calls = parse_tool_calls(xml_reply)
+    assert len(calls) == 1 and calls[0]["name"] == "board_docs"
+    ex = AiflyToolExecutor(manual_json=str(repo_root / "data" / "aifly_pinout_40pin.json"), safe_readonly=True)
+    out = ex.execute("file_write", {"path": "/etc/passwd", "content": "x"})
+    assert out.get("ok") is False
+

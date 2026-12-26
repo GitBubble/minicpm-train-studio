@@ -117,7 +117,7 @@ class Ch6DualCoreFinaleScene(Base3B1BChapter):
             Text("DPICO (SVP_NNN) · 5.6 TOPS", font=FONT_SERIF, font_size=18.5, color=BLUE_C),
             Text(f"AIFLY-1B Native-S8: {qat_s.get('native_s8_top1_pct', 97.49):.2f}% Top-1", font=FONT_MONO, font_size=13.5, color=TEAL_C),
             Text("ModelZoo: 48/48 PASS (cached)", font=FONT_MONO, font_size=13, color=CHALK),
-            Text("EAGLE-1L V3 Zero-ATC Single-OM", font=FONT_MONO, font_size=12, color=MUTED),
+            Text("EAGLE-1L V3 Single-OM", font=FONT_MONO, font_size=12, color=MUTED),
         ).arrange(DOWN, buff=0.15).move_to(dpico)
 
         dlite = RoundedRectangle(width=4.75, height=2.45, corner_radius=0.12, color=GOLD_C, stroke_width=2.0, fill_color="#1B150A", fill_opacity=0.95).move_to(np.array([2.8, -0.05, 0]))

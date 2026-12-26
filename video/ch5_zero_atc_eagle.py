@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 """
-Chapter 5 (9 Beats, ~33s): Stage-3B Zero-ATC Binary OM Patching + EAGLE-1L V3 Speculative Decoding.
-Explains how Zero-ATC locates 168 Cube descriptors + 0xc13e000 LM-Head directly inside
+Chapter 5 (9 Beats, ~33s): Stage-3B Direct OM Weight Packing + EAGLE-1L V3 Speculative Decoding.
+Explains how `minicpm-om-convert` locates 168 Cube descriptors + 0xc13e000 LM-Head directly inside
 the open-source v0.3.0 structural donor OM, and animates autoregressive 1-token vs
 EAGLE-1L 5-token draft + single-pass DPICO Batch-8 parallel verification (~3x speedup).
 """
@@ -54,11 +54,11 @@ from video.common import (
 class Ch5ZeroATCEagleScene(Base3B1BChapter):
     def construct(self) -> None:
         self.setup_blackboard()
-        hdr = make_chapter_header(5, 6, "Stage-3B 工程黑科技：Zero-ATC 单 OM 直写 & EAGLE-1L 投机解码", PURPLE_C)
+        hdr = make_chapter_header(5, 6, "Stage-3B 工程优化：单 OM 权重打包 & EAGLE-1L 投机解码", PURPLE_C)
         self.play(FadeIn(hdr, run_time=0.45))
 
-        # Beat 43-46: Zero-ATC Structural Donor Binary Container Patching
-        self.say("传统海思 ATC 编译大模型动辄耗时数小时且难复现；我们直接实现纯 Python Zero-ATC 原地重打包。")
+        # Beat 43-46: Structural Template Binary Container Packing
+        self.say("传统工具链编译大模型耗时长且难复现；我们通过独立打包工具原地重打包单 OM 权重。")
 
         # Left: Our QAT INT8 Weights
         qat_box = RoundedRectangle(width=3.2, height=3.1, corner_radius=0.10, color=TEAL_C, fill_color="#071917", fill_opacity=0.92, stroke_width=1.8).move_to(np.array([-4.4, 0.15, 0]))
@@ -67,7 +67,7 @@ class Ch5ZeroATCEagleScene(Base3B1BChapter):
             Text("• 168 × W8 Cube Tensor", font=FONT_MONO, font_size=11.5, color=CHALK),
             Text("• 24 × S8 KV Scales", font=FONT_MONO, font_size=11.5, color=CHALK),
             Text("• Convex LM-Head B8", font=FONT_MONO, font_size=11.5, color=CHALK),
-            Text("• Zero ATC Binary Needed", font=FONT_MONO, font_size=11, color=YELLOW_D),
+            Text("• Standalone Binary Packager", font=FONT_MONO, font_size=11, color=YELLOW_D),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to(qat_box)
 
         # Center: Donor OM Binary Layout (693.9 MB Unified P-D Paged16K S8 V3)

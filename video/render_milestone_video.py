@@ -827,7 +827,7 @@ class MiniCPMRecapScene(MovingCameraScene):
             Text("DPICO (SVP_NNN) · 5.6 TOPS", font=FONT_SERIF, font_size=19, color=BLUE_C),
             Text(f"Native-S8 LLM: {qat_s.get('native_s8_top1_pct', 97.49):.2f}% Top-1", font=FONT_MONO, font_size=14, color=TEAL_C),
             Text("ModelZoo: 48/48 PASS (cached)", font=FONT_MONO, font_size=13.5, color=CHALK),
-            Text("MiniCPM-1B + EAGLE-1L Zero-ATC", font=FONT_MONO, font_size=12.5, color=MUTED),
+            Text("MiniCPM-1B + EAGLE-1L Single-OM", font=FONT_MONO, font_size=12.5, color=MUTED),
         ).arrange(DOWN, buff=0.16).move_to(dpico)
 
         dlite = RoundedRectangle(width=4.65, height=2.45, corner_radius=0.12, color=GOLD_C, stroke_width=2.0, fill_color="#1D160B", fill_opacity=0.95).move_to(np.array([2.75, -0.15, 0]))
